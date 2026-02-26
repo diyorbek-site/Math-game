@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Matematika Super Qahramoni</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <div class="game-container">
+        <div id="name-modal" class="modal">
+    <div class="modal-content">
+        <h2>Ismingizni kiriting ✍️</h2>
+        <input type="text" id="player-name" placeholder="Masalan: Afruza">
+        <button onclick="startGame()">Boshlash</button>
+    </div>
+</div>
+
+<div class="leaderboard">
+    <h3>Top 5 Qahramon 🏆</h3>
+    <ul id="high-scores"></ul>
+</div>
+        <div class="header">
+            <h1>Math🏆</h1>
+    <div class="score-board">Ball: <span id="score">0</span></div>
+    <div class="level-board">Daraja: <span id="level">1</span></div>
+    <button class="btn-reset" onclick="resetGame()">🔄 Boshiga qaytish</button>
+        </div>
+
+        <div class="display-card">
+            <div class="math-expr">
+                <span id="num1">0</span>
+                <span id="operator">+</span>
+                <span id="num2">0</span>
+                <span>=</span>
+            </div>
+            <div class="answer-box" id="user-answer">?</div>
+        </div>
+
+        <div id="feedback" class="feedback-msg">Tayyormisiz?</div>
+
+        <div class="numpad">
+            <button onclick="addNum(1)">1</button>
+            <button onclick="addNum(2)">2</button>
+            <button onclick="addNum(3)">3</button>
+            <button onclick="addNum(4)">4</button>
+            <button onclick="addNum(5)">5</button>
+            <button onclick="addNum(6)">6</button>
+            <button onclick="addNum(7)">7</button>
+            <button onclick="addNum(8)">8</button>
+            <button onclick="addNum(9)">9</button>
+            <button class="btn-clear" onclick="clearAns()">C</button>
+            <button onclick="addNum(0)">0</button>
+            <button class="btn-enter" onclick="checkResult()">OK</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

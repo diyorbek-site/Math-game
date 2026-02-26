@@ -1,0 +1,199 @@
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background: #FFDEE9;
+    background: linear-gradient(0deg, #FFDEE9 0%, #B5FFFC 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px;
+    text-align: center;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.score-board {
+    background: #ff7675;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-weight: bold;
+}
+
+.display-card {
+    background: white;
+    padding: 30px;
+    border-radius: 30px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.math-expr {
+    font-size: 40px;
+    color: #2d3436;
+    margin-bottom: 10px;
+}
+
+.answer-box {
+    font-size: 50px;
+    color: #0984e3;
+    min-height: 60px;
+    border-bottom: 4px solid #0984e3;
+    display: inline-block;
+    min-width: 100px;
+}
+
+.numpad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+button {
+    padding: 20px;
+    font-size: 24px;
+    border: none;
+    border-radius: 20px;
+    background: white;
+    color: #2d3436;
+    box-shadow: 0 5px 0 #dfe6e9;
+    cursor: pointer;
+    transition: 0.1s;
+}
+
+button:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+.btn-clear { background: #fab1a0; color: white; }
+.btn-enter { background: #55efc4; color: white; font-weight: bold; }
+
+.feedback-msg {
+    height: 30px;
+    margin-bottom: 15px;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.correct { color: #2ecc71; animation: bounce 0.5s; }
+.wrong { color: #e74c3c; }
+
+@keyframes bounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* Mobil uchun moslashuv */
+@media (max-height: 700px) {
+    button { padding: 15px; }
+    .math-expr { font-size: 32px; }
+    .display-card { padding: 15px; }
+}.level-board {
+    background: #6c5ce7;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-weight: bold;
+}
+
+.btn-reset {
+    padding: 10px 15px;
+    font-size: 14px;
+    background: #fdcb6e;
+    box-shadow: 0 3px 0 #e1b12c;
+    border-radius: 12px;
+}
+
+/* Mobil uchun biroz kichraytiramiz */
+@media (max-width: 400px) {
+    .header { flex-direction: column; gap: 10px; }
+}.modal {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8); display: flex; justify-content: center; align-items: center; z-index: 1000;
+}
+.modal-content {
+    background: white; padding: 30px; border-radius: 20px; text-align: center;
+}
+.modal-content input {
+    padding: 10px; font-size: 18px; border-radius: 10px; border: 2px solid #6c5ce7; margin-bottom: 20px;
+}
+.leaderboard {
+    margin-top: 20px; background: rgba(255,255,255,0.8); border-radius: 15px; padding: 10px;
+}
+.leaderboard ul { list-style: none; padding: 0; }
+.leaderboard li {
+    display: flex; justify-content: space-between; padding: 5px 10px; border-bottom: 1px solid #ddd;
+}
+/* Mobil qurilmalar uchun maxsus sozlamalar */
+@media (max-width: 600px) {
+ /* Asosiy konteyner */
+.game-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Elementlarni ekran bo'ylab tarqatadi */
+    min-height: 100vh; /* Ekran balandligini to'liq egallaydi */
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Matematik misol maydoni */
+.display-card {
+    flex-grow: 1; /* Bo'sh joy bo'lsa, o'ziga oladi */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-height: 300px; /* Haddan tashqari katta bo'lib ketmasligi uchun */
+}
+
+/* Numpad - har doim ekranning pastida tursin */
+.numpad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: auto; /* Pastga itaradi */
+    padding-bottom: env(safe-area-inset-bottom); /* iPhone-dagi pastki chiziq uchun joy */
+}
+    .math-expr {
+        font-size: 55px; /* Raqamlar juda katta bo'lsin */
+        font-weight: bold;
+    }
+    
+    .numpad button {
+        height: 80px; /* Tugmalarni baland va "semiz" qildik */
+        font-size: 32px; /* Raqamlar yirikroq */
+        border-radius: 15px;
+        box-shadow: 0 6px 0 #dfe6e9; /* Tugmaga 3D effekt */
+    }
+
+    .btn-enter {
+        background-color: #55efc4 !important; /* OK tugmasi yashil */
+    }
+
+    /* Tepada Ball va Daraja yozuvlarini yonma-yon qilish */
+    .header {
+        display: flex;
+        flex-direction: row; 
+        justify-content: space-around;
+        margin-bottom: 15px;
+    }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+    .math-expr { font-size: 30px; }
+    .numpad button { height: 45px; font-size: 20px; }
+    .display-card { padding: 10px; }
+}
